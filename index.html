@@ -1360,6 +1360,24 @@ const SRC = {
     note: '吸嘴袋按容积的起始尺寸与"大一档"建议，覆盖 100ml–1.5L。',
     noteEn:'Starting spout pouch sizes by fill volume, each with a "next size up" recommendation, covering 100 ml–1.5 L.'
   },
+  dielines: {
+    name: 'die-lines.com — Pouch Size Charts (flat / stand-up / side gusset / flat bottom)',
+    url: 'https://die-lines.com/guides/flat-pouch-sizes',
+    note: '刀模尺寸表（平口袋 / 三边封）。平口袋页列出供应商常备的 60×110、76×114、102×152、127×178、152×229、178×254、203×305 mm，并在其中四档标注了咖啡豆装量：76×114 约 1 oz、102×152 约 2 oz、127×178 约 4 oz、203×305 约 1 lb（按 1 oz = 28.35 g 折算为 28 / 57 / 113 / 454 g）。原文注明这些是「典型起点，不是标准」，装量随产品而变——同样的 4×6 in 袋装整粒咖啡豆约 2 oz，更轻的产品装得更少。本工具以咖啡豆为基准密度，其他干货类按堆密度折算套用同一张表。',
+    noteEn: 'Dieline-based size chart (flat / three-side-seal pouch). The page lists the stock sizes 60×110, 76×114, 102×152, 127×178, 152×229, 178×254 and 203×305 mm, and gives a bean weight for four of them: 76×114 about 1 oz, 102×152 about 2 oz, 127×178 about 4 oz, 203×305 about 1 lb (28 / 57 / 113 / 454 g at 1 oz = 28.35 g). The site calls these "typical starting points, not a standard" — capacity depends on the product (the same 4×6 in pouch takes about 2 oz of whole beans, less of a lighter product). This tool uses whole beans as the benchmark density and scales the same chart for other dry categories by bulk density.'
+  },
+  xwpakgusset: {
+    name: 'XWPAK — A Complete Guide to Gusset Bag Dimensions',
+    url: 'https://www.xwpak.com/news-view.aspx?t=31&cid=39',
+    note: '风琴袋尺寸指南：侧折袋与平底袋共用 W × H × G 口径，可用容积 ≈ W × (G×2) × (H − 封口 − 袋底)，并按品类给出起始尺寸——宠物干粮 500 g–15 kg、咖啡（豆或粉）250 g–1 kg、零食糖果 100 / 250 / 500 g、粉体（蛋白粉 / 面粉）500 g–2.5 kg。原文注明这些是各品类平均堆密度下的常用起点，实际装量随产品堆密度波动（原文给了颗粒料 0.70、粉体 0.78、很轻的膨化料 0.65 的填充系数）。本工具只取宠物干粮（侧折）、膨化零食（侧折 / 四边封）、粉体（侧折 / 四边封）三组。',
+    noteEn: 'Gusset-bag sizing guide: side-gusset and flat-bottom bags share the W × H × G framework, usable volume ≈ W × (G×2) × (H − top seal − bottom seal), with starting sizes by product group — dry pet food 500 g–15 kg, coffee (beans or ground) 250 g–1 kg, snacks & confectionery 100 / 250 / 500 g, powders (protein, flour) 500 g–2.5 kg. The article states these are frequent starting points at each group average bulk density and that capacity moves with the real product (it gives fill factors of 0.70 for granules, 0.78 for powders, 0.65 for very airy puffed snacks). This tool uses only three groups: dry pet food (side gusset), snacks (side gusset / quad seal) and powders (side gusset / quad seal).'
+  },
+  dielinesg: {
+    name: 'die-lines.com — Coffee Bag Sizes (side-gusset chart)',
+    url: 'https://die-lines.com/guides/coffee-bag-sizes',
+    note: '咖啡袋刀模表（中封风琴袋 / 侧折袋），按咖啡豆装量列 Width × Gusset × Height：250 g 85×55×270、340 g 110×60×290、500 g 100×60×330、1 kg 130×75×380、2.5 kg 170×120×470 mm。原文注明这些是「典型起点，不是标准」，整粒咖啡豆为口径，咖啡粉更密实、同样重量装得更矮；本工具按堆密度差做了折算，用于咖啡粉时略偏保守。',
+    noteEn: 'Coffee-bag dieline chart for side-gusset bags, listed as Width × Gusset × Height by bean weight: 250 g 85×55×270, 340 g 110×60×290, 500 g 100×60×330, 1 kg 130×75×380, 2.5 kg 170×120×470 mm. The site says these are "typical starting points, not a standard"; the chart is for whole beans and ground coffee packs denser (same weight fits a shorter bag). This tool applies its density correction for the ground-coffee use, which keeps it slightly conservative.'
+  },
   yltbarrier: {
     name: 'YLTPACK — Food Packaging Pouch Materials: Films & Barrier Guide',
     url: 'https://yltpacking.com/food-packaging-pouch-materials-films-barrier-guide/',
@@ -1648,6 +1666,12 @@ const CATS = [
         {w:250,W:90,H:270,G:50,s:'fernpack'},
         {w:500,W:100,H:340,G:60,s:'fernpack'},
         {w:1000,W:135,H:410,G:70,s:'fernpack'}
+      ],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
       ]
     }
   },
@@ -1671,6 +1695,19 @@ const CATS = [
         {w:250,W:150,H:230,G:100,s:'fernpack'},
         {w:500,W:180,H:290,G:100,s:'fernpack'},
         {w:1000,W:230,H:340,G:100,s:'fernpack'}
+      ],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ],
+      sg:[
+        {w:250,W:85,H:270,G:55,s:'dielinesg'},
+        {w:340,W:110,H:290,G:60,s:'dielinesg'},
+        {w:500,W:100,H:330,G:60,s:'dielinesg'},
+        {w:1000,W:130,H:380,G:75,s:'dielinesg'},
+        {w:2500,W:170,H:470,G:120,s:'dielinesg'}
       ]
     }
   },
@@ -1683,7 +1720,13 @@ const CATS = [
 
       sup:[{w:100,W:120,H:200,G:40,s:'runlong'},{w:350,W:180,H:260,G:40,s:'runlong'},{w:610,W:200,H:300,G:50,s:'runlong'},{w:840,W:230,H:350,G:50,s:'runlong'}],
       cs:[{w:75,W:100,H:200,G:0,s:'yltpillow'}],
-      fb:[{w:113,W:102,H:152,G:51,s:'flexpouch'},{w:120,W:125,H:200,G:70,s:'runlong'},{w:150,W:155,H:240,G:70,s:'runlong'},{w:350,W:180,H:280,G:80,s:'runlong'},{w:500,W:200,H:300,G:80,s:'runlong'}]
+      fb:[{w:113,W:102,H:152,G:51,s:'flexpouch'},{w:120,W:125,H:200,G:70,s:'runlong'},{w:150,W:155,H:240,G:70,s:'runlong'},{w:350,W:180,H:280,G:80,s:'runlong'},{w:500,W:200,H:300,G:80,s:'runlong'}],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ]
     }
   },
   {
@@ -1694,7 +1737,13 @@ const CATS = [
     anchors:{
       cs:[{w:30,W:100,H:150,G:0,s:'yltpillow'},{w:60,W:120,H:190,G:0,s:'yltpillow'},{w:115,W:125,H:215,G:0,s:'yltpillow'},{w:225,W:150,H:245,G:0,s:'yltpillow'},{w:400,W:160,H:280,G:0,s:'yltpillow'}],
       fb:[{w:227,W:127,H:178,G:64,s:'flexpouch'}],
-      sup:[{w:250,W:140,H:215,G:45,s:'rx'}]
+      sup:[{w:250,W:140,H:215,G:45,s:'rx'}],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ]
     }
   },
   {
@@ -1705,7 +1754,13 @@ const CATS = [
     struct:'PET/VMPET/PE', feat:['zipper'],
     anchors:{
       fb:[{w:340,W:152,H:229,G:76,s:'flexpouch'}],
-      sup:[{w:375,W:180,H:250,G:80,s:'poucheco'}]
+      sup:[{w:375,W:180,H:250,G:80,s:'poucheco'}],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ]
     }
   },
   {
@@ -1716,7 +1771,13 @@ const CATS = [
     struct:'PET/VMPET/PE', feat:['zipper'],
     anchors:{
       fb:[{w:170,W:114,H:178,G:64,s:'flexpouch'},{w:200,W:125,H:200,G:70,s:'runlong'},{w:400,W:155,H:240,G:70,s:'runlong'},{w:550,W:180,H:280,G:80,s:'runlong'},{w:800,W:200,H:300,G:80,s:'runlong'}],
-      sup:[{w:150,W:150,H:200,G:80,s:'poucheco'}]
+      sup:[{w:150,W:150,H:200,G:80,s:'poucheco'}],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ]
     }
   },
   {
@@ -1747,6 +1808,22 @@ const CATS = [
         {w:262,W:152,H:229,G:89,s:'gcl'},
         {w:395,W:178,H:292,G:102,s:'gcl'},
         {w:560,W:203,H:305,G:114,s:'gcl'}
+      ],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ],
+      sg:[
+        {w:100,W:110,H:180,G:50,s:'xwpakgusset'},
+        {w:250,W:140,H:220,G:65,s:'xwpakgusset'},
+        {w:500,W:165,H:260,G:80,s:'xwpakgusset'}
+      ],
+      quad:[
+        {w:100,W:110,H:180,G:50,s:'xwpakgusset'},
+        {w:250,W:140,H:220,G:65,s:'xwpakgusset'},
+        {w:500,W:165,H:260,G:80,s:'xwpakgusset'}
       ]
     },
     note:'膨化食品堆密度只有 0.09–0.12 g/ml，同样克重需要的袋腔是咖啡的三倍，充氮后还要留膨胀空间 —— 这是"按克重套表"最容易翻车的品类。'
@@ -1764,6 +1841,22 @@ const CATS = [
         {w:225,W:127,H:203,G:76,s:'gcl'},
         {w:475,W:152,H:229,G:89,s:'gcl'},
         {w:950,W:203,H:305,G:114,s:'gcl'}
+      ],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ],
+      sg:[
+        {w:500,W:155,H:250,G:85,s:'xwpakgusset'},
+        {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
+        {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
+      ],
+      quad:[
+        {w:500,W:155,H:250,G:85,s:'xwpakgusset'},
+        {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
+        {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
       ]
     }
   },
@@ -1782,6 +1875,22 @@ const CATS = [
         {w:225,W:127,H:203,G:76,s:'gcl'},
         {w:475,W:152,H:229,G:89,s:'gcl'},
         {w:950,W:203,H:305,G:114,s:'gcl'}
+      ],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ],
+      sg:[
+        {w:500,W:155,H:250,G:85,s:'xwpakgusset'},
+        {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
+        {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
+      ],
+      quad:[
+        {w:500,W:155,H:250,G:85,s:'xwpakgusset'},
+        {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
+        {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
       ]
     }
   },
@@ -1793,7 +1902,23 @@ const CATS = [
     anchors:{
 
       sup:[{w:220,W:120,H:200,G:40,s:'runlong'},{w:650,W:180,H:260,G:40,s:'runlong'},{w:1290,W:200,H:300,G:50,s:'runlong'},{w:1650,W:230,H:350,G:50,s:'runlong'}],
-      fb:[{w:907,W:165,H:254,G:83,s:'flexpouch'},{w:300,W:125,H:200,G:70,s:'runlong'},{w:500,W:155,H:240,G:70,s:'runlong'},{w:1500,W:180,H:280,G:80,s:'runlong'},{w:2000,W:200,H:300,G:80,s:'runlong'}]
+      fb:[{w:907,W:165,H:254,G:83,s:'flexpouch'},{w:300,W:125,H:200,G:70,s:'runlong'},{w:500,W:155,H:240,G:70,s:'runlong'},{w:1500,W:180,H:280,G:80,s:'runlong'},{w:2000,W:200,H:300,G:80,s:'runlong'}],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ],
+      sg:[
+        {w:500,W:155,H:250,G:85,s:'xwpakgusset'},
+        {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
+        {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
+      ],
+      quad:[
+        {w:500,W:155,H:250,G:85,s:'xwpakgusset'},
+        {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
+        {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
+      ]
     }
   },
   {
@@ -1836,6 +1961,13 @@ const CATS = [
       quad:[
         {w:10000,W:340,H:540,G:150,s:'ylt'},
         {w:15000,W:400,H:620,G:170,s:'ylt'}
+      ],
+      sg:[
+        {w:500,W:140,H:220,G:60,s:'xwpakgusset'},
+        {w:1000,W:160,H:250,G:70,s:'xwpakgusset'},
+        {w:2000,W:190,H:300,G:85,s:'xwpakgusset'},
+        {w:5000,W:240,H:380,G:110,s:'xwpakgusset'},
+        {w:15000,W:380,H:550,G:150,s:'xwpakgusset'}
       ]
     }
   },
@@ -1848,7 +1980,13 @@ const CATS = [
     anchors:{
       cs:[{w:75,W:110,H:180,G:0,s:'yltpillow'},{w:250,W:150,H:250,G:0,s:'yltpillow'}],
       fb:[{w:227,W:127,H:203,G:70,s:'flexpouch'}],
-      sup:[{w:150,W:150,H:200,G:80,s:'poucheco'}]
+      sup:[{w:150,W:150,H:200,G:80,s:'poucheco'}],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ]
     }
   },
   {
@@ -1924,7 +2062,13 @@ const CATS = [
     anchors:{
 
       fb:[{w:250,W:125,H:200,G:70,s:'runlong'},{w:500,W:155,H:240,G:70,s:'runlong'},{w:850,W:180,H:280,G:80,s:'runlong'},{w:1100,W:200,H:300,G:80,s:'runlong'}],
-      sup:[{w:500,W:170,H:255,G:50,s:'rx'}]
+      sup:[{w:500,W:170,H:255,G:50,s:'rx'}],
+      s3:[
+        {w:28,W:76,H:114,G:0,s:'dielines'},
+        {w:57,W:102,H:152,G:0,s:'dielines'},
+        {w:113,W:127,H:178,G:0,s:'dielines'},
+        {w:454,W:203,H:305,G:0,s:'dielines'}
+      ]
     }
   }
 ];
@@ -2161,7 +2305,7 @@ function buildChain(L, zh){
    引擎 —— 尺寸解析 / 密度修正 / 袋型与材质判定
    ============================================================ */
 
-const SRC_DB = { poucheco:0.35, rx:0.42, sparal:1.00, ylt:0.45, gcl3s:0.50 };
+const SRC_DB = { poucheco:0.35, rx:0.42, sparal:1.00, ylt:0.45, gcl3s:0.50, dielines:0.365, dielinesg:0.365 };
 /* 各来源表格"隐含的基准堆密度"：用于把客户产品的实际堆密度折算到该表的锚点上。
    能查到的取值来源：poucheco 自述以烘焙咖啡豆为基准 → 0.35；ylt 自述按干粮 400–500 g/L → 0.45；sparal 为液体 → 1.00。
    rx / gcl3s / gcl(粉体) 的来源页没有给出基准密度，这里的取值是工程推定，改动会直接影响尺寸，请谨慎调整。 */
