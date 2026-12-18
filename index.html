@@ -1390,6 +1390,24 @@ const SRC = {
     note: '四边封袋（Quad Seal Pouch）同六档规格 9×13×6 到 17×24×8 cm，按六列产品给出参考装量：咖啡 53–632 g、茶 32–305 g、宠物干粮 48–475 g、坚果 48–475 g、粉体 58–645 g、格兰美 37–442 g（如 13×18×7 cm：茶 118 g / 坚果 170 g / 格兰美 153 g；17×24×8 cm：茶 305 g / 坚果 475 g / 格兰美 442 g）。原文同样注明「guideline references, not guaranteed fill weights」。尺寸数字串的读法同上：宽 × 高 × 侧折。本工具只取茶、坚果、格兰美三列。',
     noteEn: 'Quad seal pouch in the same six sizes, 9×13×6 to 17×24×8 cm, with reference fills for six product columns: coffee 53–632 g, tea 32–305 g, pet food 48–475 g, nuts 48–475 g, powder 58–645 g, granola 37–442 g (e.g. 13×18×7 cm: tea 118 g, nuts 170 g, granola 153 g; 17×24×8 cm: tea 305 g, nuts 475 g, granola 442 g). The page likewise calls these "guideline references, not guaranteed fill weights". Sizes are read the same way: width × height × gusset. Only the tea, nuts and granola columns are used here.'
   },
+  vpflour: {
+    name: 'VP Packaging — Wheat Flour & Starch Pillow Pouch Dimension Tests',
+    url: 'https://www.vp-packaging.com/other/whats-the-sachet-dimension-of-500-grams-wheat-flour-pillow-bag-pouch/',
+    note: '实测袋型档案：把实物装满、称重后量袋面尺寸，每篇附可下载的 Package Dimension Test 报告。本组取三档枕式袋：250 g 小麦淀粉 150×210 mm（封边 10 mm，填充约 60–70%）、500 g 小麦粉 170×240 mm（背封 10 mm，填充约 70–80%）、2000 g 面包粉 250×350 mm（背封 15 mm，报告标注粉体密度 51 g/100 ml）。枕式袋无侧折，G 记 0；尺寸为袋体外径（含封边）。',
+    noteEn: 'Measured pouch records: each post fills a real pouch, weighs it and measures the bag, with a downloadable Package Dimension Test PDF. Three pillow bags used here: 250 g wheat starch 150×210 mm (10 mm seal, filled about 60–70%), 500 g wheat flour 170×240 mm (10 mm back seal, filled about 70–80%), 2000 g bread flour 250×350 mm (15 mm back seal; the report lists powder density 51 g/100 ml). Pillow bags have no gusset, so G = 0; dimensions are outside sizes including seals.'
+  },
+  vpmilk: {
+    name: 'VP Packaging — Milk Powder Pillow Pouch Dimension Tests',
+    url: 'https://www.vp-packaging.com/applications/milk/whats-the-package-dimension-of-1-kg-whole-milk-powder-bag-pouch/',
+    note: '实测袋型档案：50 g 奶粉枕式袋 100×150 mm、500 g 170×260 mm、1000 g 200×310 mm（均 PET/AL/LDPE 或铝箔，封边 10 mm），报告标注速溶奶粉密度 476 g/1000 ml，页面写明填充高度约为袋高 70%。原文是单一产品的实测档案而非行业标准，翻单前按实物复测。',
+    noteEn: 'Measured pouch records: 50 g milk powder pillow bag 100×150 mm, 500 g 170×260 mm, 1000 g 200×310 mm (PET/AL/LDPE or foil, 10 mm seals); the report lists instant milk powder density 476 g/1000 ml and the page notes the filled height is about 70% of bag height. These are single-product measurements, not a standard — re-test with the real product before repeating an order.'
+  },
+  vpseeds: {
+    name: 'VP Packaging — Sunflower Seeds Pillow Pouch Dimension Test',
+    url: 'https://www.vp-packaging.com/applications/sunflower-seeds-pouch/whats-the-bag-dimension-of-500-grams-sunflower-seeds-pillow-pack-pouch/',
+    note: '实测袋型档案：500 g 葵花籽枕式袋 200×280 mm（封边 10 mm，PET/LDPE），页面写明填充约为袋高 60%。单个实测点，仅作 500 g 葵花籽/带壳籽类的参考。',
+    noteEn: 'Measured pouch record: 500 g sunflower seeds pillow bag 200×280 mm (10 mm seal, PET/LDPE); the page notes the fill reaches about 60% of bag height. A single measured point, a reference for 500 g sunflower seeds / in-shell seeds only.'
+  },
   yltbarrier: {
     name: 'YLTPACK — Food Packaging Pouch Materials: Films & Barrier Guide',
     url: 'https://yltpacking.com/food-packaging-pouch-materials-films-barrier-guide/',
@@ -1944,7 +1962,12 @@ const CATS = [
         {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
         {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
       ]
-    }
+    ,
+      cs:[
+        {w:50,W:100,H:150,G:0,s:'vpmilk'},
+        {w:500,W:170,H:260,G:0,s:'vpmilk'},
+        {w:1000,W:200,H:310,G:0,s:'vpmilk'}
+      ]}
   },
   {
     id:'flour', group:'粉体与冲调', zh:'面粉 / 烘焙粉', en:'Flour & baking mixes',
@@ -1971,7 +1994,12 @@ const CATS = [
         {w:1000,W:185,H:300,G:100,s:'xwpakgusset'},
         {w:2500,W:240,H:380,G:120,s:'xwpakgusset'}
       ]
-    }
+    ,
+      cs:[
+        {w:250,W:150,H:210,G:0,s:'vpflour'},
+        {w:500,W:170,H:240,G:0,s:'vpflour'},
+        {w:2000,W:250,H:350,G:0,s:'vpflour'}
+      ]}
   },
   {
     id:'spice', group:'粉体与冲调', zh:'香辛料 / 调味粉', en:'Spices & seasonings',
@@ -2129,7 +2157,10 @@ const CATS = [
         {w:113,W:127,H:178,G:0,s:'dielines'},
         {w:454,W:203,H:305,G:0,s:'dielines'}
       ]
-    }
+    ,
+      cs:[
+        {w:500,W:200,H:280,G:0,s:'vpseeds'}
+      ]}
   }
 ];
 
