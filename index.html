@@ -1378,6 +1378,18 @@ const SRC = {
     note: '咖啡袋刀模表（中封风琴袋 / 侧折袋），按咖啡豆装量列 Width × Gusset × Height：250 g 85×55×270、340 g 110×60×290、500 g 100×60×330、1 kg 130×75×380、2.5 kg 170×120×470 mm。原文注明这些是「典型起点，不是标准」，整粒咖啡豆为口径，咖啡粉更密实、同样重量装得更矮；本工具按堆密度差做了折算，用于咖啡粉时略偏保守。',
     noteEn: 'Coffee-bag dieline chart for side-gusset bags, listed as Width × Gusset × Height by bean weight: 250 g 85×55×270, 340 g 110×60×290, 500 g 100×60×330, 1 kg 130×75×380, 2.5 kg 170×120×470 mm. The site says these are "typical starting points, not a standard"; the chart is for whole beans and ground coffee packs denser (same weight fits a shorter bag). This tool applies its density correction for the ground-coffee use, which keeps it slightly conservative.'
   },
+  jinyisg: {
+    name: 'JINYI Packaging — Side Gusset Bag Size & Fill Weight Reference',
+    url: 'https://jinyipackage.com/product/side-gusset-bags/',
+    note: '风琴袋（侧折袋）标准规格 × 参考装量：9×13×6 到 17×24×8 cm 六档，按咖啡、茶叶、大米、宠物干粮、坚果、粉体六列给出参考克重（例如 13×18×7 cm：咖啡 220 g / 茶 110 g / 大米 350 g / 宠物干粮 155 g / 坚果 160 g / 粉体 240 g；17×24×8 cm：咖啡 580 g / 茶 280 g / 大米 800 g / 宠物干粮 440 g / 坚果 440 g / 粉体 600 g）。原文注明这些是「guideline references, not guaranteed fill weights」，实际装量随产品堆密度变化。原文只写 9*13*6cm 这样的数字串，未注明数位含义，本工具按「宽 × 高 × 侧折」解读并换算成 mm。本工具只取茶叶、坚果、大米三列。',
+    noteEn: 'Side-gusset bag standard sizes × reference fill weight: six sizes from 9×13×6 to 17×24×8 cm, with reference grams for six product columns (coffee, tea, rice, pet food, nuts, powder) — e.g. 13×18×7 cm: coffee 220 g, tea 110 g, rice 350 g, pet food 155 g, nuts 160 g, powder 240 g; 17×24×8 cm: coffee 580 g, tea 280 g, rice 800 g, pet food 440 g, nuts 440 g, powder 600 g. The page states these are "guideline references, not guaranteed fill weights" and that actual capacity varies with product density. The page writes sizes as 9*13*6cm without a legend; this tool reads them as width × height × gusset and converts to mm. Only the tea, nuts and rice columns are used here.'
+  },
+  jinyiquad: {
+    name: 'JINYI Packaging — Quad Seal Pouch Size & Fill Weight Reference',
+    url: 'https://jinyipackage.com/product/quad-seal-pouch/',
+    note: '四边封袋（Quad Seal Pouch）同六档规格 9×13×6 到 17×24×8 cm，按六列产品给出参考装量：咖啡 53–632 g、茶 32–305 g、宠物干粮 48–475 g、坚果 48–475 g、粉体 58–645 g、格兰美 37–442 g（如 13×18×7 cm：茶 118 g / 坚果 170 g / 格兰美 153 g；17×24×8 cm：茶 305 g / 坚果 475 g / 格兰美 442 g）。原文同样注明「guideline references, not guaranteed fill weights」。尺寸数字串的读法同上：宽 × 高 × 侧折。本工具只取茶、坚果、格兰美三列。',
+    noteEn: 'Quad seal pouch in the same six sizes, 9×13×6 to 17×24×8 cm, with reference fills for six product columns: coffee 53–632 g, tea 32–305 g, pet food 48–475 g, nuts 48–475 g, powder 58–645 g, granola 37–442 g (e.g. 13×18×7 cm: tea 118 g, nuts 170 g, granola 153 g; 17×24×8 cm: tea 305 g, nuts 475 g, granola 442 g). The page likewise calls these "guideline references, not guaranteed fill weights". Sizes are read the same way: width × height × gusset. Only the tea, nuts and granola columns are used here.'
+  },
   yltbarrier: {
     name: 'YLTPACK — Food Packaging Pouch Materials: Films & Barrier Guide',
     url: 'https://yltpacking.com/food-packaging-pouch-materials-films-barrier-guide/',
@@ -1727,7 +1739,23 @@ const CATS = [
         {w:113,W:127,H:178,G:0,s:'dielines'},
         {w:454,W:203,H:305,G:0,s:'dielines'}
       ]
-    }
+    ,
+      sg:[
+        {w:30,W:90,H:130,G:60,s:'jinyisg'},
+        {w:60,W:110,H:160,G:60,s:'jinyisg'},
+        {w:110,W:130,H:180,G:70,s:'jinyisg'},
+        {w:130,W:140,H:190,G:80,s:'jinyisg'},
+        {w:175,W:150,H:220,G:80,s:'jinyisg'},
+        {w:280,W:170,H:240,G:80,s:'jinyisg'}
+      ],
+      quad:[
+        {w:32,W:90,H:130,G:60,s:'jinyiquad'},
+        {w:65,W:110,H:160,G:60,s:'jinyiquad'},
+        {w:118,W:130,H:180,G:70,s:'jinyiquad'},
+        {w:142,W:140,H:190,G:80,s:'jinyiquad'},
+        {w:190,W:150,H:220,G:80,s:'jinyiquad'},
+        {w:305,W:170,H:240,G:80,s:'jinyiquad'}
+      ]}
   },
   {
     id:'nuts', group:'坚果与零食', zh:'坚果 / 混合果仁', en:'Nuts & trail mix',
@@ -1744,7 +1772,23 @@ const CATS = [
         {w:113,W:127,H:178,G:0,s:'dielines'},
         {w:454,W:203,H:305,G:0,s:'dielines'}
       ]
-    }
+    ,
+      sg:[
+        {w:45,W:90,H:130,G:60,s:'jinyisg'},
+        {w:95,W:110,H:160,G:60,s:'jinyisg'},
+        {w:160,W:130,H:180,G:70,s:'jinyisg'},
+        {w:230,W:140,H:190,G:80,s:'jinyisg'},
+        {w:365,W:150,H:220,G:80,s:'jinyisg'},
+        {w:440,W:170,H:240,G:80,s:'jinyisg'}
+      ],
+      quad:[
+        {w:48,W:90,H:130,G:60,s:'jinyiquad'},
+        {w:100,W:110,H:160,G:60,s:'jinyiquad'},
+        {w:170,W:130,H:180,G:70,s:'jinyiquad'},
+        {w:245,W:140,H:190,G:80,s:'jinyiquad'},
+        {w:390,W:150,H:220,G:80,s:'jinyiquad'},
+        {w:475,W:170,H:240,G:80,s:'jinyiquad'}
+      ]}
   },
   {
     id:'granola', group:'坚果与零食', zh:'格兰诺拉 / 麦片', en:'Granola & cereal',
@@ -1761,7 +1805,15 @@ const CATS = [
         {w:113,W:127,H:178,G:0,s:'dielines'},
         {w:454,W:203,H:305,G:0,s:'dielines'}
       ]
-    }
+    ,
+      quad:[
+        {w:37,W:90,H:130,G:60,s:'jinyiquad'},
+        {w:74,W:110,H:160,G:60,s:'jinyiquad'},
+        {w:153,W:130,H:180,G:70,s:'jinyiquad'},
+        {w:196,W:140,H:190,G:80,s:'jinyiquad'},
+        {w:295,W:150,H:220,G:80,s:'jinyiquad'},
+        {w:442,W:170,H:240,G:80,s:'jinyiquad'}
+      ]}
   },
   {
     id:'dried-fruit', group:'坚果与零食', zh:'果干 / 蜜饯', en:'Dried fruit',
@@ -2051,7 +2103,15 @@ const CATS = [
       sup:[{w:330,W:120,H:200,G:40,s:'runlong'},{w:490,W:180,H:260,G:40,s:'runlong'},{w:880,W:200,H:300,G:50,s:'runlong'},{w:1200,W:230,H:350,G:50,s:'runlong'}],
       cs:[{w:454,W:130,H:250,G:0,s:'yltpillow'},{w:900,W:160,H:300,G:0,s:'yltpillow'},{w:2270,W:210,H:400,G:0,s:'yltpillow'},{w:4500,W:260,H:500,G:0,s:'yltpillow'}],
       fb:[{w:750,W:125,H:200,G:70,s:'runlong'},{w:1000,W:140,H:270,G:80,s:'poucheco'},{w:2000,W:180,H:280,G:80,s:'runlong'},{w:2500,W:200,H:300,G:80,s:'runlong'}]
-    }
+    ,
+      sg:[
+        {w:55,W:90,H:130,G:60,s:'jinyisg'},
+        {w:150,W:110,H:160,G:60,s:'jinyisg'},
+        {w:350,W:130,H:180,G:70,s:'jinyisg'},
+        {w:440,W:140,H:190,G:80,s:'jinyisg'},
+        {w:610,W:150,H:220,G:80,s:'jinyisg'},
+        {w:800,W:170,H:240,G:80,s:'jinyisg'}
+      ]}
   },
   {
     id:'seeds', group:'粮油与干货', zh:'种子 / 豆类', en:'Seeds & beans',
