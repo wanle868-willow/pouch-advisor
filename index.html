@@ -2604,7 +2604,7 @@ function runAdvise(){
   }
   const stKey = pickStruct(cat, barrier);
   const st = STRUCTS[stKey];
-  const features = mergeFeats(cat, feats);
+  const features = [...new Set(feats)];   // 以勾选框为准：取消默认件即生效
 
   // 备选
   const altFmt = (fmt === 'fb') ? 'sup' : (fmt === 'sup' ? 'fb' : (fmt === 'quad' ? 'fb' : 'sup'));
@@ -4127,13 +4127,16 @@ function renderSrc(){
 function bindUI(){
   document.querySelector('#fBarrier').addEventListener('click', e=>{
     const b = e.target.closest('button'); if(!b) return;
+    const was = b.classList.contains('on');
     document.querySelectorAll('#fBarrier button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
+    if(!was) runAdvise();
   });
 
   document.querySelector('#fFeat').addEventListener('change', e=>{
     const c = e.target.closest('.chk');
     if(c) c.classList.toggle('on', e.target.checked);
+    runAdvise();
   });
 
   document.getElementById('fCat').addEventListener('change', e=>{
@@ -4141,6 +4144,8 @@ function bindUI(){
     if(!c) return;
     document.getElementById('fWeight').value = c.def;
     document.getElementById('fUnit').value = c.unit === 'ml' ? 'ml' : 'g';
+    // 换品类 = 新询价：袋型回到「自动」，由该品类的推荐逻辑重新选，不沿用上一个品类手选的袋型
+    const fmtEl1 = document.getElementById('fFmt'); if(fmtEl1) fmtEl1.value = 'auto';
     // 换了品类 → 推荐袋型与尺寸都会变，之前填的装箱覆盖值（按旧袋尺寸量的）不再适用，清空让系统重新估算
     const ppcEl0 = document.getElementById('fPpc'), thkEl0 = document.getElementById('fPkThk');
     if(ppcEl0) ppcEl0.value = '';
@@ -4185,7 +4190,23 @@ function bindUI(){
   };
   chipSet('fmtChips','fFmt');
   chipSet('mktChips','fMarket');
-  chipSet('unitChips','fUnit');
+  const uBox = document.getElementById('unitChips');
+  if(uBox) uBox.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-v]'); if(!b) return;
+    const sel = document.getElementById('fUnit'); if(!sel) return;
+    const oldU = sel.value, newU = b.dataset.v;
+    if(newU === oldU){ markChips(); return; }
+    const catU = catById(document.getElementById('fCat').value);
+    const fwU = document.getElementById('fWeight');
+    const rawU = parseFloat(fwU.value);
+    const dimOf = function(u){ return (u === 'ml' || u === 'l') ? 'v' : 'm'; };
+    if(catU && isFinite(rawU) && rawU > 0 && dimOf(oldU) === dimOf(newU)){
+      const baseU = toBase(rawU, oldU, catU).v;
+      fwU.value = String(Math.round(fromBase(baseU, newU, catU) * 10000) / 10000);
+    }
+    sel.value = newU;
+    runAdvise();
+  });
   chipSet('plyChips','fPly');
 
   const wBox = document.getElementById('wChips');
@@ -4197,6 +4218,19 @@ function bindUI(){
 
   const fwEl = document.getElementById('fWeight');
   if(fwEl) fwEl.addEventListener('change', function(){ runAdvise(); });
+  let wTimer = null;
+  if(fwEl) fwEl.addEventListener('input', function(){
+    if(wTimer) clearTimeout(wTimer);
+    wTimer = setTimeout(runAdvise, 200);
+  });
+  const qtyEl2 = document.getElementById('fQty');
+  if(qtyEl2){
+    let qTimer = null;
+    qtyEl2.addEventListener('input', function(){
+      if(qTimer) clearTimeout(qTimer);
+      qTimer = setTimeout(runAdvise, 300);
+    });
+  }
 }
 
 /* ---------- 启动 ---------- */
