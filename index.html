@@ -2326,14 +2326,21 @@ function runAdvise(){
   const plyEl  = document.getElementById('fPly');
   const qtyRaw = parseFloat(qtyEl && qtyEl.value);
   const qty    = (isFinite(qtyRaw) && qtyRaw >= 1) ? Math.min(10000000, Math.round(qtyRaw)) : 1000;
-  const ppcRaw = parseFloat(ppcEl && ppcEl.value);
-  const thkRaw = parseFloat(thkEl && thkEl.value);
+  let ppcRaw = parseFloat(ppcEl && ppcEl.value);
+  let thkRaw = parseFloat(thkEl && thkEl.value);
   const plyVal = (plyEl && plyEl.value === '3') ? '3' : '5';
 
   const conv = toBase(rawW, unit, cat);
   const w = conv.v;
   const fmt = fmtSel === 'auto' ? autoFormat(cat, w) : fmtSel;
   const size = resolveSize(cat, fmt, w);
+  // 袋型或尺寸变了（换了袋型 / 净含量）→ 之前按旧袋量得的装箱覆盖值不再适用，清空重新估算
+  const prevPkKey = (LAST && LAST.size) ? (LAST.fmt + '|' + LAST.size.W + '|' + LAST.size.H + '|' + LAST.size.G) : null;
+  const newPkKey  = fmt + '|' + size.W + '|' + size.H + '|' + size.G;
+  if(prevPkKey && prevPkKey !== newPkKey){
+    if(ppcEl && ppcEl.value !== ''){ ppcEl.value = ''; ppcRaw = NaN; }
+    if(thkEl && thkEl.value !== ''){ thkEl.value = ''; thkRaw = NaN; }
+  }
   const stKey = pickStruct(cat, barrier);
   const st = STRUCTS[stKey];
   const features = mergeFeats(cat, feats);
@@ -2606,8 +2613,8 @@ function packBlockHtml(L, zh){
 
   // 1) 估算口径
   notes.push(zh
-    ? '估算口径：单只膜重 ' + f1(ce.fwG) + ' g ＝ 展开面积 ' + Math.round(ce.areaCm) + ' cm² × 总厚 ' + L.st.mu + ' µm ÷ 10000 × 复合密度 ' + ce.rho.toFixed(2) + '，已含 8% 封边修边（YLTPACK 取 5–10%）；未计拉链、阀、吸嘴座与油墨重量。打包厚度 ' + ce.thick.toFixed(2) + ' mm/只（可用「单只打包厚度」改为实测值，XWPAK 建议量一叠再除以只数）。空箱重 ' + f1(ce.tareKg * 1000) + ' g ＝ 展开 ' + ce.blankM2.toFixed(2) + ' m² × ' + (ce.ply === '5' ? '五层' : '三层') + '瓦楞 ' + ce.gsm + ' g/m²（含糊胶 8 g/m²）。'
-    : 'How it is estimated: one pouch ' + f1(ce.fwG) + ' g = flat area ' + Math.round(ce.areaCm) + ' cm² × ' + L.st.mu + ' µm total ÷ 10,000 × laminate density ' + ce.rho.toFixed(2) + ', plus 8 % for seals and trim (YLTPACK: 5–10 %); zipper, valve, spout fitment and ink weight are not included. Packed thickness ' + ce.thick.toFixed(2) + ' mm per pouch (override with a measured stack — XWPAK: measure a stack and divide by the pouch count). Empty carton ' + f1(ce.tareKg * 1000) + ' g = ' + ce.blankM2.toFixed(2) + ' m² blank × ' + ce.gsm + ' g/m² ' + (ce.ply === '5' ? '5-ply' : '3-ply') + ' board (incl. 8 g/m² glue).');
+    ? '估算口径：单只膜重 ' + f1(ce.fwG) + ' g ＝ 展开面积 ' + Math.round(ce.areaCm) + ' cm² × 总厚 ' + L.st.mu + ' µm ÷ 10000 × 复合密度 ' + ce.rho.toFixed(2) + '，已含 8% 封边修边（YLTPACK 取 5–10%）；未计拉链、阀、吸嘴座与油墨重量。打包厚度 ' + ce.thick.toFixed(2) + ' mm/只（可用「单只打包厚度」改为实测值，XWPAK 建议量一叠再除以只数）。空箱重 ' + f1(ce.tareKg * 1000) + ' g ＝ 展开 ' + ce.blankM2.toFixed(2) + ' m² × ' + (ce.ply === '5' ? '五层' : '三层') + '瓦楞 ' + ce.gsm + ' g/m²（含糊胶 8 g/m²）。这里的「净重」只算空袋（不含客户内容物），「毛重」＝净重＋空箱。'
+    : 'How it is estimated: one pouch ' + f1(ce.fwG) + ' g = flat area ' + Math.round(ce.areaCm) + ' cm² × ' + L.st.mu + ' µm total ÷ 10,000 × laminate density ' + ce.rho.toFixed(2) + ', plus 8 % for seals and trim (YLTPACK: 5–10 %); zipper, valve, spout fitment and ink weight are not included. Packed thickness ' + ce.thick.toFixed(2) + ' mm per pouch (override with a measured stack — XWPAK: measure a stack and divide by the pouch count). Empty carton ' + f1(ce.tareKg * 1000) + ' g = ' + ce.blankM2.toFixed(2) + ' m² blank × ' + ce.gsm + ' g/m² ' + (ce.ply === '5' ? '5-ply' : '3-ply') + ' board (incl. 8 g/m² glue). Net counts the empty pouches only (no contents); gross = net + empty carton.');
 
   // 2) 排布
   notes.push(zh
@@ -3767,6 +3774,10 @@ function bindUI(){
     if(!c) return;
     document.getElementById('fWeight').value = c.def;
     document.getElementById('fUnit').value = c.unit === 'ml' ? 'ml' : 'g';
+    // 换了品类 → 推荐袋型与尺寸都会变，之前填的装箱覆盖值（按旧袋尺寸量的）不再适用，清空让系统重新估算
+    const ppcEl0 = document.getElementById('fPpc'), thkEl0 = document.getElementById('fPkThk');
+    if(ppcEl0) ppcEl0.value = '';
+    if(thkEl0) thkEl0.value = '';
     // 同步默认功能件
     document.querySelectorAll('#fFeat input').forEach(i=>{
       i.checked = (c.feat||[]).includes(i.value);
