@@ -306,6 +306,34 @@ ul.rules b{color:var(--ink);font-weight:650}
   .top,.tabs,.card:first-child,.btn,.btnrow,.foot{display:none!important}
   body{background:#fff}
 }
+
+/* ---------- 直选芯片 / 精简表单 ---------- */
+.vhsel{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{
+  font-family:inherit;font-size:12.5px;line-height:1.2;color:var(--ink-2);
+  padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;
+  cursor:pointer;transition:.12s;white-space:nowrap;
+}
+.chips button:hover{border-color:var(--green-2);background:var(--green-soft)}
+.chips button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+.chips-sm{gap:5px;margin-top:7px}
+.chips-sm button{font-size:11.5px;padding:4px 8px;border-radius:6px;color:var(--ink-3)}
+.chips-sm button:hover{color:var(--green)}
+.chips-sm button.on{color:#fff;background:var(--green);border-color:var(--green)}
+.seg.seg-sm{margin-top:7px;border-radius:6px}
+.seg.seg-sm button{padding:5px 2px;font-size:11.5px}
+#formCard input[type=number]{margin-bottom:0}
+#formCard .fld{margin-bottom:13px}
+.chks.chks3{grid-template-columns:repeat(3,1fr);gap:5px}
+.chks3 .chk{padding:5px 6px;gap:5px;font-size:12px}
+details.advbox{margin-top:14px;border:1px dashed var(--line);border-radius:8px;background:#fff;padding:0 12px}
+details.advbox summary{cursor:pointer;list-style:none;padding:10px 0;font-size:12.5px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:7px}
+details.advbox summary::-webkit-details-marker{display:none}
+details.advbox summary::before{content:'＋';color:var(--green);font-weight:700;font-size:13px}
+details.advbox[open] summary::before{content:'－'}
+details.advbox summary em{font-style:normal;font-weight:400;color:var(--ink-3);font-size:11.5px;margin-left:auto}
+details.advbox .advbody{padding:2px 0 14px;border-top:1px solid var(--line-2);padding-top:12px}
 </style>
 <style id="bag3dStyle">
 /* ===== 包装袋 3D 示意图模块（选择器已限定在 #bag3dCard 内） ===== */
@@ -783,27 +811,22 @@ body.bag-3d-fullscreen-open{overflow: hidden;}
 
         <div class="fld">
           <label class="lb"><span data-t="cat">产品品类</span></label>
-          <select id="fCat"></select>
+          <div class="chips" id="catChips"></div>
+          <select id="fCat" class="vhsel" tabindex="-1" aria-hidden="true"></select>
         </div>
 
         <div class="fld">
           <label class="lb"><span data-t="netw">净含量</span><span class="hint" data-t="netwHint">单袋/单包的净重或净容积</span></label>
-          <div class="row2">
-            <input type="number" id="fWeight" value="250" min="1" step="any">
-            <select id="fUnit">
-              <option value="g">g 克</option>
-              <option value="kg">kg 千克</option>
-              <option value="ml">ml 毫升</option>
-              <option value="l">L 升</option>
-              <option value="oz">oz 盎司</option>
-              <option value="lb">lb 磅</option>
-            </select>
-          </div>
+          <input type="number" id="fWeight" value="250" min="1" step="any">
+          <div class="seg seg-sm" id="unitChips"></div>
+          <select id="fUnit" class="vhsel" tabindex="-1" aria-hidden="true"></select>
+          <div class="chips chips-sm" id="wChips" title="参考档位"></div>
         </div>
 
         <div class="fld">
           <label class="lb"><span data-t="fmt">包装形式</span></label>
-          <select id="fFmt"></select>
+          <div class="chips" id="fmtChips"></div>
+          <select id="fFmt" class="vhsel" tabindex="-1" aria-hidden="true"></select>
         </div>
 
         <div class="fld">
@@ -817,7 +840,7 @@ body.bag-3d-fullscreen-open{overflow: hidden;}
 
         <div class="fld">
           <label class="lb"><span data-t="feat">功能件</span></label>
-          <div class="chks" id="fFeat">
+          <div class="chks chks3" id="fFeat">
             <label class="chk"><input type="checkbox" value="zipper"><span data-t="fZip">拉链</span></label>
             <label class="chk"><input type="checkbox" value="valve"><span data-t="fValve">单向排气阀</span></label>
             <label class="chk"><input type="checkbox" value="window"><span data-t="fWin">透明开窗</span></label>
@@ -829,28 +852,31 @@ body.bag-3d-fullscreen-open{overflow: hidden;}
 
         <div class="fld">
           <label class="lb"><span data-t="market">目标市场</span></label>
-          <select id="fMarket"></select>
+          <div class="chips" id="mktChips"></div>
+          <select id="fMarket" class="vhsel" tabindex="-1" aria-hidden="true"></select>
         </div>
 
-        <div class="fld">
-          <label class="lb"><span data-t="qty">订单数量</span><span class="hint" data-t="qtyHint">只 / pcs · 用于估算整箱数与总重</span></label>
-          <input type="number" id="fQty" value="1000" min="1" step="1">
-        </div>
-
-        <div class="fld">
-          <label class="lb"><span data-t="packOpt">装箱参数</span><span class="hint" data-t="packOptHint">留空＝自动估算</span></label>
-          <div class="row2">
-            <input type="number" id="fPpc" min="1" step="1" placeholder="单箱装量 pcs">
-            <input type="number" id="fPkThk" min="0.05" step="0.01" placeholder="单只打包厚度 mm">
+        <details class="advbox" id="advBox">
+          <summary><span data-t="advT">装箱估算参数</span><em data-t="advHint">选填 · 留空自动估算</em></summary>
+          <div class="advbody">
+            <div class="fld">
+              <label class="lb"><span data-t="qty">订单数量</span><span class="hint" data-t="qtyHint">只 / pcs · 用于估算整箱数与总重</span></label>
+              <input type="number" id="fQty" value="1000" min="1" step="1">
+            </div>
+            <div class="fld">
+              <label class="lb"><span data-t="packOpt">装箱参数</span><span class="hint" data-t="packOptHint">留空＝自动估算</span></label>
+              <div class="row2">
+                <input type="number" id="fPpc" min="1" step="1" placeholder="单箱装量 pcs">
+                <input type="number" id="fPkThk" min="0.05" step="0.01" placeholder="单只打包厚度 mm">
+              </div>
+            </div>
+            <div class="fld">
+              <label class="lb"><span data-t="ply">纸箱材质</span></label>
+              <div class="seg seg-sm" id="plyChips"></div>
+              <select id="fPly" class="vhsel" tabindex="-1" aria-hidden="true"></select>
+            </div>
           </div>
-        </div>
-
-        <div class="fld">
-          <label class="lb"><span data-t="ply">纸箱材质</span></label>
-          <select id="fPly"></select>
-        </div>
-
-        <button class="btn" onclick="runAdvise()" id="goBtn">生成推荐</button>
+        </details>
       </div>
 
       <div id="result">
@@ -2597,6 +2623,8 @@ function runAdvise(){
 
   renderResult();
   if (window.Advise3DBridge) window.Advise3DBridge.sync(LAST);
+  if (typeof markChips === 'function') markChips();
+  if (typeof renderWChips === 'function') renderWChips();
 }
 
 function niceWeight(w, unit){
@@ -3633,7 +3661,8 @@ const I18N = {
     fmt:'包装形式', barrier:'保鲜等级', b1:'标准', b2:'加强', b3:'高阻隔',
     feat:'功能件', fZip:'拉链', fValve:'单向排气阀', fWin:'透明开窗', fSpout:'吸嘴', fHandle:'提手', fHole:'挂孔',
     market:'目标市场', goBtn:'生成推荐',
-    emptyTxt:'在左侧填写客户的产品信息，点「生成推荐」。',
+    advT:'装箱估算参数', advHint:'选填 · 留空自动估算',
+    emptyTxt:'在左侧点选品类、装量与包装形式，推荐会立即刷新。',
     dbTitle:'袋型尺寸数据库', dbSub:'下面每一条都能追到公开来源。尺寸记法为 宽 × 高 + 底折/侧折（mm，外径）。',
     matTitle:'材质结构选择', matSub:'三层结构解决三件事：外层负责印刷与挺度，中间层负责阻隔，内层负责封合与食品安全。',
     riskH:'按产品风险反查结构',
@@ -3652,7 +3681,8 @@ const I18N = {
     fmt:'Pack format', barrier:'Barrier level', b1:'Standard', b2:'Enhanced', b3:'High barrier',
     feat:'Features', fZip:'Zipper', fValve:'Degassing valve', fWin:'Clear window', fSpout:'Spout', fHandle:'Handle', fHole:'Hang hole',
     market:'Target market', goBtn:'Generate recommendation',
-    emptyTxt:'Fill in the customer brief on the left, then hit Generate recommendation.',
+    advT:'Carton estimate inputs', advHint:'optional · blank = auto',
+    emptyTxt:'Pick a category, fill weight and pack format on the left — the recommendation refreshes instantly.',
     dbTitle:'Pouch Size Database', dbSub:'Every row traces to a published source. Format is W × H + gusset (mm, outside dimensions).',
     matTitle:'Material Structures', matSub:'Three layers solve three jobs: outer for print and stiffness, middle for barrier, inner for sealing and food contact.',
     riskH:'Map product risk to a starting structure',
@@ -3687,6 +3717,107 @@ function showPane(id){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.pane===id));
   if (window.Advise3DBridge && window.Advise3DBridge.onPane) window.Advise3DBridge.onPane(id);
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- 直选芯片（替代下拉框，点一下立即出结果） ---------- */
+const CAT_SHORT = {
+  'coffee-bean':['咖啡豆','Coffee beans'], 'coffee-ground':['咖啡粉','Ground coffee'], tea:['茶叶','Tea'],
+  nuts:['坚果','Nuts'], granola:['麦片谷物','Granola'], 'dried-fruit':['果干','Dried fruit'],
+  candy:['糖果','Candy'], puffed:['膨化零食','Puffed snacks'], protein:['蛋白粉','Protein powder'],
+  'powder-drink':['冲调粉','Drink powder'], flour:['面粉','Flour'], spice:['香辛料','Spices'],
+  'pet-food':['宠物干粮','Dry pet food'], 'pet-treat':['宠物零食','Pet treats'], sauce:['酱料','Sauce'],
+  refill:['日化补充装','Refill pack'], frozen:['冷冻食品','Frozen'], rice:['大米','Rice'], seeds:['种子豆类','Seeds & beans']
+};
+const FMT_SHORT = { auto:['自动','Auto'], sup:['自立袋','Stand-up'], fb:['平底八边封','Flat-bottom'], sg:['中封风琴','Side gusset'],
+  spout:['吸嘴袋','Spout'], s3:['三边封','3-side seal'], quad:['四边封','Quad seal'], cs:['中封枕式','Pillow'] };
+const MKT_SHORT = { eu:['欧美','EU / US'], me:['中东','Middle East'], sea:['东南亚','SE Asia'], cn:['中国国内','China'], other:['其他/不限','Other'] };
+const PLY_SHORT = { '5':['五层双瓦楞','5-ply double wall'], '3':['三层单瓦楞','3-ply single wall'] };
+const UNIT_LABEL = { g:'g', kg:'kg', ml:'ml', l:'L', oz:'oz', lb:'lb' };
+
+function chipHTML(v, label, on, title){
+  return '<button type="button" data-v="' + v + '"' + (on ? ' class="on"' : '') + (title ? ' title="' + title + '"' : '') + '>' + label + '</button>';
+}
+
+function renderChips(){
+  const zh = state.lang === 'zh';
+  const cc = document.getElementById('catChips');
+  if(cc){
+    const cur = document.getElementById('fCat').value;
+    cc.innerHTML = CATS.map(function(c){
+      const s = CAT_SHORT[c.id];
+      const lab = s ? s[zh?0:1] : c[zh?'zh':'en'];
+      return chipHTML(c.id, lab, c.id === cur, c[zh?'zh':'en']);
+    }).join('');
+  }
+  const fc = document.getElementById('fmtChips');
+  if(fc){
+    const cur = document.getElementById('fFmt').value || 'auto';
+    fc.innerHTML = Object.keys(FMT_SHORT).map(function(k){
+      return chipHTML(k, zh ? FMT_SHORT[k][0] : FMT_SHORT[k][1], cur === k, k === 'auto' ? t('fAuto') : FORMATS[k][zh?'zh':'en']);
+    }).join('');
+  }
+  const mc = document.getElementById('mktChips');
+  if(mc){
+    const cur = document.getElementById('fMarket').value || 'eu';
+    mc.innerHTML = Object.keys(MARKETS).map(function(k){
+      return chipHTML(k, zh ? MKT_SHORT[k][0] : MKT_SHORT[k][1], cur === k, MARKETS[k][zh?'zh':'en']);
+    }).join('');
+  }
+  const uc = document.getElementById('unitChips');
+  if(uc){
+    const cur = document.getElementById('fUnit').value || 'g';
+    uc.innerHTML = Object.keys(UNIT_LABEL).map(function(k){
+      return chipHTML(k, UNIT_LABEL[k], cur === k);
+    }).join('');
+  }
+  const pc = document.getElementById('plyChips');
+  if(pc){
+    const cur = document.getElementById('fPly').value || '5';
+    pc.innerHTML = Object.keys(PLY_SHORT).map(function(k){
+      return chipHTML(k, zh ? PLY_SHORT[k][0] : PLY_SHORT[k][1], cur === k);
+    }).join('');
+  }
+}
+
+function markChips(){
+  const mark = function(boxId, val){
+    const box = document.getElementById(boxId); if(!box) return;
+    box.querySelectorAll('button[data-v]').forEach(function(b){ b.classList.toggle('on', b.dataset.v === val); });
+  };
+  mark('catChips', document.getElementById('fCat').value);
+  mark('fmtChips', document.getElementById('fFmt').value || 'auto');
+  mark('mktChips', document.getElementById('fMarket').value || 'eu');
+  mark('unitChips', document.getElementById('fUnit').value || 'g');
+  mark('plyChips', document.getElementById('fPly').value || '5');
+}
+
+/* 基准单位 → 显示单位 */
+function fromBase(val, unit, cat){
+  const liquid = cat.unit === 'ml';
+  if(unit === 'kg' || unit === 'l') return val/1000;
+  if(unit === 'oz') return val/(liquid ? 29.5735 : 28.3495);
+  if(unit === 'lb') return val/(liquid ? 473.176 : 453.592);
+  return val;
+}
+
+/* 当前品类 × 袋型在该来源里的锚点装量 → 一键预设芯片 */
+function renderWChips(){
+  const box = document.getElementById('wChips'); if(!box) return;
+  const cat = catById(document.getElementById('fCat').value); if(!cat){ box.innerHTML=''; return; }
+  const rawW = parseFloat(document.getElementById('fWeight').value);
+  const unit = document.getElementById('fUnit').value || 'g';
+  const w0 = (isFinite(rawW) && rawW > 0) ? toBase(rawW, unit, cat).v : cat.def;
+  const fs = document.getElementById('fFmt').value || 'auto';
+  const fmt = fs === 'auto' ? autoFormat(cat, w0) : fs;
+  const g = getGroup(cat, fmt);
+  const pts = g ? g.pts : (BASE[fmt] || BASE.sup);
+  const seen = {};
+  const ws = pts.map(function(p){ return p.w; }).filter(function(x){ if(seen[x]) return false; seen[x]=1; return true; });
+  box.innerHTML = ws.map(function(x){
+    const v = Math.round(fromBase(x, unit, cat) * 1000) / 1000;
+    const act = Math.abs(toBase(v, unit, cat).v - w0) < Math.max(0.5, w0 * 0.01);
+    return '<button type="button" data-w="' + v + '"' + (act ? ' class="on"' : '') + '>' + fmtWeight(x, cat.unit) + '</button>';
+  }).join('');
 }
 
 /* ---------- 下拉框 ---------- */
@@ -3754,6 +3885,7 @@ function initSelects(){
   dbSel.innerHTML = `<option value="">${zh?'全部袋型':'All formats'}</option>` +
     Object.keys(FORMATS).map(k=>`<option value="${k}">${FORMATS[k][zh?'zh':'en']}</option>`).join('');
   dbSel.value = dcur || '';
+  renderChips();
 }
 
 /* ---------- 尺寸数据库 ---------- */
@@ -4030,6 +4162,41 @@ function bindUI(){
     el.addEventListener('change', runAdvise);
     el.addEventListener('keydown', function(e){ if(e.key === 'Enter') runAdvise(); });
   });
+
+  // 品类芯片：点一下 → 恢复该品类默认装量/单位/功能件 → 立即出结果
+  const catBox = document.getElementById('catChips');
+  if(catBox) catBox.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-v]'); if(!b) return;
+    const sel = document.getElementById('fCat');
+    if(sel.value === b.dataset.v){ markChips(); return; }
+    sel.value = b.dataset.v;
+    sel.dispatchEvent(new Event('change', {bubbles:true}));
+    runAdvise();
+  });
+
+  const chipSet = function(boxId, selId){
+    const box = document.getElementById(boxId); if(!box) return;
+    box.addEventListener('click', function(e){
+      const b = e.target.closest('button[data-v]'); if(!b) return;
+      const sel = document.getElementById(selId); if(!sel) return;
+      sel.value = b.dataset.v;
+      runAdvise();
+    });
+  };
+  chipSet('fmtChips','fFmt');
+  chipSet('mktChips','fMarket');
+  chipSet('unitChips','fUnit');
+  chipSet('plyChips','fPly');
+
+  const wBox = document.getElementById('wChips');
+  if(wBox) wBox.addEventListener('click', function(e){
+    const b = e.target.closest('button[data-w]'); if(!b) return;
+    document.getElementById('fWeight').value = b.dataset.w;
+    runAdvise();
+  });
+
+  const fwEl = document.getElementById('fWeight');
+  if(fwEl) fwEl.addEventListener('change', function(){ runAdvise(); });
 }
 
 /* ---------- 启动 ---------- */
