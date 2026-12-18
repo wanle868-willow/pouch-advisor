@@ -334,6 +334,7 @@ details.advbox summary::before{content:'＋';color:var(--green);font-weight:700;
 details.advbox[open] summary::before{content:'－'}
 details.advbox summary em{font-style:normal;font-weight:400;color:var(--ink-3);font-size:11.5px;margin-left:auto}
 details.advbox .advbody{padding:2px 0 14px;border-top:1px solid var(--line-2);padding-top:12px}
+.verbadge{font-size:11px;font-weight:600;letter-spacing:.4px;color:#fff;opacity:.62;border:1px solid rgba(255,255,255,.28);border-radius:5px;padding:3px 7px;white-space:nowrap;line-height:1.2}
 </style>
 <style id="bag3dStyle">
 /* ===== 包装袋 3D 示意图模块（选择器已限定在 #bag3dCard 内） ===== */
@@ -785,6 +786,7 @@ body.bag-3d-fullscreen-open{overflow: hidden;}
       <span id="brandSub">POUCH SIZING &amp; MATERIAL ADVISOR</span>
     </div>
     <div class="top-tools">
+      <span class="verbadge" id="verBadge" title="页面版本 / page build">v3 · 12-18</span>
       <button class="langbtn on" data-lang="zh" onclick="setLang('zh')">中文</button>
       <button class="langbtn" data-lang="en" onclick="setLang('en')">EN</button>
       <button class="langbtn" onclick="window.print()" id="printBtn">打印</button>
@@ -2517,10 +2519,10 @@ const LADDER = {
   'PET/PE':          ['PET/PE','PET/VMPET/PE','PET/AL/PE'],
   'PET/VMPET/PE':    ['PET/PE','PET/VMPET/PE','PET/AL/PE'],
   'MOPP/VMPET/PE':   ['PET/VMPET/PE','MOPP/VMPET/PE','MOPP/AL/PE'],
-  'PET/AL/PE':       ['PET/VMPET/PE','PET/AL/PE','PET/AL/PE'],
+  'PET/AL/PE':       ['PET/VMPET/PE','PET/AL/PE','MOPP/AL/PE'],   // 高阻隔档改用哑光外层+铝箔，与加强档（PET/AL/PE）区分
   'MOPP/AL/PE':      ['MOPP/VMPET/PE','MOPP/AL/PE','MOPP/AL/PE'],
   'PET/PA/PE':       ['PET/VMPET/PE','PET/PA/PE','PET/AL/PE'],
-  'PA/PE':           ['PA/PE','PA/PE','PET/AL/PA/RCPP'],
+  'PA/PE':           ['PA/PE','PET/PA/PE','PET/AL/PA/RCPP'],   // 加强档补 PET 外层：NY/PE 之上加挺度与印刷面
   'PET/AL/PA/RCPP':  ['PET/PA/PE','PET/AL/PA/RCPP','PET/AL/PA/RCPP'],
   'Mono-PE':         ['Mono-PE','Mono-PE','Mono-PE'],
   'BOPP/VMCPP':      ['PET/PE','BOPP/VMCPP','PET/VMPET/PE'],
@@ -4130,7 +4132,13 @@ function bindUI(){
     const was = b.classList.contains('on');
     document.querySelectorAll('#fBarrier button').forEach(x=>x.classList.remove('on'));
     b.classList.add('on');
-    if(!was) runAdvise();
+    if(!was){
+      runAdvise();
+      if(typeof showToast === 'function' && LAST && LAST.st){
+        var _zh = state.lang === 'zh';
+        showToast((_zh ? '保鲜等级 ' : 'Barrier ') + b.innerText.trim() + ' → ' + LAST.stKey + ' · ' + (_zh ? '总厚 ' : 'total ') + '≈' + LAST.st.mu + ' μm');
+      }
+    }
   });
 
   document.querySelector('#fFeat').addEventListener('change', e=>{
